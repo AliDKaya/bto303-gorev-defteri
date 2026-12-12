@@ -1,21 +1,21 @@
 /* Ortak renk rolleri, metin dışındaki kontrolleri ve durumları da kapsar. */
 :root {
   color-scheme: dark;
-  --canvas: #20282b;
-  --surface: #293336;
-  --sidebar: #253033;
-  --inset: #222c2f;
-  --text: #d7ded8;
-  --secondary: #b2c0b7;
-  --green: #a6c9b6;
-  --muted: #b2c0b7;
-  --line: #485a52;
-  --control-border: #82998c;
-  --selected: #354e43;
-  --button: #96bfa9;
-  --button-text: #182c23;
-  --weather-bg: #2c423b;
-  --note-bg: #3c3c32;
+  --canvas: #1b2839;
+  --surface: #293a50;
+  --sidebar: #152b43;
+  --inset: #1e3045;
+  --text: #dce4ec;
+  --secondary: #b8c9da;
+  --green: #8dd4ec;
+  --muted: #b8c9da;
+  --line: #526b83;
+  --control-border: #8ba1b8;
+  --selected: #345874;
+  --button: #e7b56b;
+  --button-text: #263349;
+  --weather-bg: #d8b266;
+  --note-bg: #403b55;
   --error-bg: #4a2e31;
   --error-text: #f1bbb6;
   --error-edge: #d88982;
@@ -25,25 +25,25 @@
   --warning-bg: #493e28;
   --warning-text: #efd49d;
   --warning-edge: #c7a45b;
-  --focus: #e1bc77;
+  --focus: #f0bd71;
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --canvas: #c7ceca;
-  --surface: #d4dad5;
-  --sidebar: #bdc9c1;
-  --inset: #c5cec7;
-  --text: #24382f;
-  --secondary: #3e5347;
-  --green: #285c48;
-  --muted: #3e5347;
-  --line: #91a195;
-  --control-border: #5e7163;
-  --selected: #a6beb0;
-  --button: #2d5f49;
-  --button-text: #e0e8df;
-  --weather-bg: #b5c8b8;
-  --note-bg: #cbc5b1;
+  --canvas: #b8c7d5;
+  --surface: #cbd7e1;
+  --sidebar: #152b43;
+  --inset: #b8c9d6;
+  --text: #24364c;
+  --secondary: #3b5065;
+  --green: #17527e;
+  --muted: #3b5065;
+  --line: #849bad;
+  --control-border: #526d87;
+  --selected: #a0bbcf;
+  --button: #234e77;
+  --button-text: #e5e9df;
+  --weather-bg: #d8b266;
+  --note-bg: #bcc2d6;
   --error-bg: #d8bbb6;
   --error-text: #642c28;
   --error-edge: #884840;
@@ -53,7 +53,7 @@
   --warning-bg: #d7c49b;
   --warning-text: #594018;
   --warning-edge: #886727;
-  --focus: #735019;
+  --focus: #80430d;
 }
 :root { background: var(--canvas); color: var(--text); }
 body { background: var(--canvas); }
@@ -98,3 +98,32 @@ button:focus-visible, a:focus-visible, input:focus, select:focus, textarea:focus
 .theme-toggle:hover { background: var(--selected); }
 #theme-icon { font-size: 18px; line-height: 1; }
 @media(max-width:650px) { header { height: 68px; } .header-actions .tag { display: none; } .theme-toggle { font-size: 11px; min-height: 36px; } }
+
+/* Defter: mürekkep mavisi ve kâğıt. Hava: güneş sarısı. */
+:root { --paper: #263d54; --spine: #b8874c; --weather-ink: #26364b; }
+:root[data-theme="light"] { --paper: #d1d0bd; --spine: #a57539; }
+aside { color: #d8e3ed; border-right-color: #486884; }
+aside .brand { color: #b1e1f0; }
+aside .tiny, aside nav a, aside .aside-bottom { color: #b8cbdd; }
+aside nav a.active { color: #e2ebf2; background: #315775; box-shadow: inset 3px 0 #e7b56b; }
+aside nav a:hover { background: #26445e; color: #e2ebf2; }
+.dot { background: #e7b56b; }
+.eyebrow { color: var(--green); }
+.task-card { background: var(--paper); border-top: 4px solid var(--green); box-shadow: inset 5px 0 var(--spine), 0 8px 25px #101c2b16; }
+.task-card .card-heading h2::before { content: "▤ "; color: var(--green); font-size: 21px; }
+.task input[type="checkbox"] { accent-color: #286997; }
+.task.done small { color: var(--green); font-weight: 650; }
+.count { background: var(--button); color: var(--button-text); }
+.stamp { background: var(--selected); border: 2px solid var(--green); border-radius: 22px; box-shadow: 7px 7px 0 var(--spine); }
+.weather { color: var(--weather-ink); border-color: #886426; box-shadow: 0 8px 25px #101c2b16; }
+.weather .eyebrow, .weather-details, .weather .source, .weather .text-button { color: #344252; }
+.weather select { color: #26364b; background: #e3c48b; border: 1px solid #866529; border-radius: 7px; padding: 6px 8px; }
+.weather .temperature { color: #26364b; font-size: 58px; font-weight: 650; }
+.weather-reading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.weather-symbol { display: grid; place-items: center; width: 78px; height: 78px; border-radius: 50%; background: #edcc82; color: #694719; font-size: 49px; line-height: 1; }
+.source { font-size: 10px; }
+.note { border-left: 4px solid #9b8ec1; }
+.note-icon { color: var(--green); }
+.note h3 { font-size: 20px; }
+.tag { border-color: var(--control-border); }
+.filters .selected { background: var(--selected); color: var(--text); padding-left: 10px; padding-right: 10px; border-bottom-width: 3px; }

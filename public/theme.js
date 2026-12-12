@@ -8,7 +8,7 @@
   const apply = () => {
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'dark' ? '#20282b' : '#c7ceca';
+    if (meta) meta.content = theme === 'dark' ? '#1b2839' : '#b8c7d5';
     const button = document.getElementById('theme-toggle');
     if (!button) return;
     button.setAttribute('aria-checked', String(theme === 'dark'));

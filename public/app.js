@@ -50,9 +50,12 @@ async function loadWeather() {
   try {
     const data = await jsonRequest(`/api/hava?city=${encodeURIComponent($('#city').value)}`);
     const temp = document.createElement('div'); temp.className = 'temperature'; temp.textContent = `${Math.round(data.temperature)}°`;
+    const reading = document.createElement('div'); reading.className = 'weather-reading';
+    const symbol = document.createElement('span'); symbol.className = 'weather-symbol'; symbol.setAttribute('aria-hidden', 'true'); symbol.textContent = data.code === 0 ? '☀' : data.code <= 3 ? '☁' : data.code <= 48 ? '≋' : data.code <= 67 ? '☂' : data.code <= 77 ? '❄' : data.code <= 82 ? '☂' : data.code <= 86 ? '❄' : 'ϟ';
+    reading.append(temp, symbol);
     const details = document.createElement('div'); details.className = 'weather-details';
     const time = new Date(data.updatedAt).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-    details.textContent = `${weatherDescription(data.code)} · ${data.unit}`; const br = document.createElement('br'); details.append(br, `Rüzgâr ${data.wind} ${data.windUnit} · ${time}`); box.replaceChildren(temp, details);
+    details.textContent = `${weatherDescription(data.code)} · ${data.unit}`; const br = document.createElement('br'); details.append(br, `Rüzgâr ${data.wind} ${data.windUnit} · ${time}`); box.replaceChildren(reading, details);
   } catch (e) { box.textContent = e.message; } finally { $('#weather-refresh').disabled = false; $('#city').disabled = false; }
 }
 $('#city').addEventListener('change', loadWeather); $('#weather-refresh').addEventListener('click', loadWeather);
