@@ -1,0 +1,100 @@
+/* Ortak renk rolleri, metin dışındaki kontrolleri ve durumları da kapsar. */
+:root {
+  color-scheme: dark;
+  --canvas: #20282b;
+  --surface: #293336;
+  --sidebar: #253033;
+  --inset: #222c2f;
+  --text: #d7ded8;
+  --secondary: #b2c0b7;
+  --green: #a6c9b6;
+  --muted: #b2c0b7;
+  --line: #485a52;
+  --control-border: #82998c;
+  --selected: #354e43;
+  --button: #96bfa9;
+  --button-text: #182c23;
+  --weather-bg: #2c423b;
+  --note-bg: #3c3c32;
+  --error-bg: #4a2e31;
+  --error-text: #f1bbb6;
+  --error-edge: #d88982;
+  --success-bg: #29483b;
+  --success-text: #b9dfc5;
+  --success-edge: #86b69b;
+  --warning-bg: #493e28;
+  --warning-text: #efd49d;
+  --warning-edge: #c7a45b;
+  --focus: #e1bc77;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --canvas: #c7ceca;
+  --surface: #d4dad5;
+  --sidebar: #bdc9c1;
+  --inset: #c5cec7;
+  --text: #24382f;
+  --secondary: #3e5347;
+  --green: #285c48;
+  --muted: #3e5347;
+  --line: #91a195;
+  --control-border: #5e7163;
+  --selected: #a6beb0;
+  --button: #2d5f49;
+  --button-text: #e0e8df;
+  --weather-bg: #b5c8b8;
+  --note-bg: #cbc5b1;
+  --error-bg: #d8bbb6;
+  --error-text: #642c28;
+  --error-edge: #884840;
+  --success-bg: #b4cbbb;
+  --success-text: #244e36;
+  --success-edge: #4b7358;
+  --warning-bg: #d7c49b;
+  --warning-text: #594018;
+  --warning-edge: #886727;
+  --focus: #735019;
+}
+:root { background: var(--canvas); color: var(--text); }
+body { background: var(--canvas); }
+aside { background: var(--sidebar); }
+.card, .tag { background: var(--surface); }
+.tiny, nav a, .aside-bottom, header, .eyebrow, .text-button,
+.filters button, .task small, .task.done .task-title, .delete, .empty,
+.progress-line, .weather .eyebrow, .weather-details, .source,
+.note p, footer, .field-note { color: var(--secondary); }
+.brand, .filters .selected { color: var(--green); }
+nav a.active { background: var(--selected); color: var(--text); }
+.count, .stamp, .badge, .examples button { background: var(--selected); color: var(--text); }
+.stamp, .examples button { border-color: var(--line); }
+.stamp { color: var(--green); }
+input, select, textarea { background: var(--inset); color: var(--text); border-color: var(--control-border); }
+input::placeholder, textarea::placeholder { color: var(--secondary); opacity: 1; }
+.primary { background: var(--button); color: var(--button-text); }
+.primary:hover { filter: brightness(.93); }
+.task { border-color: var(--line); }
+.task input[type="checkbox"] { accent-color: var(--button); }
+progress { accent-color: var(--button); }
+.weather { background: var(--weather-bg); border-color: var(--line); }
+.weather select { color: var(--text); }
+.weather option { background: var(--surface); color: var(--text); }
+.note { background: var(--note-bg); border-color: var(--line); }
+.note-icon, .note h3, .note a { color: var(--text); }
+.note a { border-color: var(--line); }
+.response pre { background: var(--inset); color: var(--text); }
+.status { color: var(--error-text); }
+.status:not(:empty) { background: var(--error-bg); border: 1px solid var(--error-edge); border-left-width: 4px; border-radius: 7px; padding: 12px 14px; }
+.status:not(:empty)::before { content: "! Hata: "; font-weight: 700; }
+.badge.error { color: var(--error-text); background: var(--error-bg); border: 1px solid var(--error-edge); }
+.badge.success { color: var(--success-text); background: var(--success-bg); border: 1px solid var(--success-edge); }
+.notice { color: var(--warning-text); background: var(--warning-bg); border: 1px solid var(--warning-edge); border-left-width: 4px; }
+.notice::before { content: "⚠ Dikkat"; display: block; font-weight: 700; margin-bottom: 5px; }
+.delete:hover { color: var(--error-text); background: var(--error-bg); }
+#toast { color: var(--success-text); background: var(--success-bg); border: 1px solid var(--success-edge); }
+#toast::before { content: "✓ "; font-weight: 700; }
+button:focus-visible, a:focus-visible, input:focus, select:focus, textarea:focus { outline: 3px solid var(--focus); outline-offset: 3px; }
+.header-actions { display: flex; gap: 14px; align-items: center; }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 38px; padding: 8px 13px; background: var(--inset); color: var(--text); border: 1px solid var(--control-border); border-radius: 9px; font-size: 12px; letter-spacing: 0; white-space: nowrap; }
+.theme-toggle:hover { background: var(--selected); }
+#theme-icon { font-size: 18px; line-height: 1; }
+@media(max-width:650px) { header { height: 68px; } .header-actions .tag { display: none; } .theme-toggle { font-size: 11px; min-height: 36px; } }
