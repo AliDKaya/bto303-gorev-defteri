@@ -1,0 +1,8 @@
+{
+  "name": "ali-kaya-gorev-defteri",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node --env-file-if-exists=.env.local server.mjs", "test": "node --test", "check": "node --check api/index.mjs && node --check lib/app.mjs && node --check public/app.js" }
+}
